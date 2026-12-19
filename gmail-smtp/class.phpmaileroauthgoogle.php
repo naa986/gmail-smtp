@@ -182,13 +182,16 @@ class GmailXOAuth2 {
                 "client_secret" => $this->oauthClientSecret,
                 "refresh_token" => $this->oauthRefreshToken
         );
-
+        $options = gmail_smtp_get_option();
         $curl = curl_init($token_uri);
 
         curl_setopt($curl, CURLOPT_POST, true);
         curl_setopt($curl, CURLOPT_POSTFIELDS, $parameters);
         curl_setopt($curl, CURLOPT_HTTPAUTH, CURLAUTH_ANY);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+        //disable ssl certificate verification if checked
+        if(isset($options['disable_ssl_verification']) && !empty($options['disable_ssl_verification'])){
+            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+        }
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
 
         $response = curl_exec($curl);
